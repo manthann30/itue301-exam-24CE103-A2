@@ -81,19 +81,19 @@ Measured against local Express + MongoDB with `node-cache` (`stdTTL: 60`s) and c
 
 | Run # | `X-Cache: MISS` (ms) | `X-Cache: HIT` (ms) |
 | --- | --- | --- |
-| 1 | `5.12 ms` | `1.63 ms` |
-| 2 | `5.81 ms` | `1.63 ms` |
-| 3 | `5.05 ms` | `1.81 ms` |
-| **Average** | **`5.33 ms`** | **`1.69 ms`** |
+| 1 | `6.32 ms` | `3.20 ms` |
+| 2 | `4.33 ms` | `1.44 ms` |
+| 3 | `5.61 ms` | `1.75 ms` |
+| **Average** | **`5.42 ms`** | **`2.13 ms`** |
 
-**Interpretation:** Cache hits are ~3.15x faster than cache misses (`1.69 ms` vs `5.33 ms`) because `node-cache` serves the serialized doctor list directly from process RAM instead of executing a MongoDB query and network round-trip.
+**Interpretation:** Cache hits are ~2.54x faster than cache misses (`2.13 ms` vs `5.42 ms`) because `node-cache` serves the serialized doctor list directly from process RAM instead of executing a MongoDB query and network round-trip.
 
 ## Task 5(c): Event-Driven Asynchronous Reminder Logs
 Observed server console output showing `POST /api/v1/appointments` returning `201` in `15 ms` before the 2-second simulated SMS reminder finishes:
 ```text
-[REMINDER] start 2026-12-08T08:31:22.676Z appointment=MS1796718682672290
+[REMINDER] start 2026-12-08T08:59:21.477Z appointment=MS1796720361473672
 [POST] [/api/v1/appointments] [201] [15 ms]
-[REMINDER] done 2026-12-08T08:31:24.689Z appointment=MS1796718682672290 doctor=Dr. Asha Patel date=2026-12-09 slot=10:30
+[REMINDER] done 2026-12-08T08:59:23.492Z appointment=MS1796720361473672 doctor=Dr. Asha Patel date=2026-12-10 slot=12:00
 ```
 
 ## Task 5(d): Scaling Analysis (3 Backend Instances Behind a Load Balancer)
