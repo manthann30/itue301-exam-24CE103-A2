@@ -54,6 +54,18 @@ exports.myAppointments = async (req, res, next) => {
   }
 };
 
+exports.listAll = async (req, res, next) => {
+  try {
+    const appointments = await Appointment.find()
+      .sort({ date: -1, createdAt: -1 })
+      .populate('patientId', 'name email phone')
+      .populate('doctorId', 'name specialization');
+    res.json({ success: true, appointments });
+  } catch (e) {
+    next(e);
+  }
+};
+
 exports.cancel = async (req, res, next) => {
   try {
     const appointment = await Appointment.findById(req.params.id);
@@ -90,6 +102,8 @@ exports.updateStatus = async (req, res, next) => {
     }
     appointment.status = nextStatus;
     await appointment.save();
+    await appointment.populate('patientId', 'name email phone');
+    await appointment.populate('doctorId', 'name specialization');
     res.json({ success: true, appointment });
   } catch (e) {
     next(e);

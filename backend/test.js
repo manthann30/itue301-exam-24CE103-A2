@@ -282,7 +282,13 @@ async function run() {
     assert.strictEqual(rebook.status, 201);
     cleanupApptIds.push(rebook.data.appointment._id);
 
-    // 8. Status progression
+    // 8. Doctor list all appointments & status progression
+    const docApptsForbidden = await req('/appointments', { token: p2Token });
+    assert.strictEqual(docApptsForbidden.status, 403);
+    const docAppts = await req('/appointments', { token: docToken });
+    assert.strictEqual(docAppts.status, 200);
+    assert.ok(docAppts.data.appointments.some((a) => a.patientId && a.patientId.name === 'Test Patient 2'));
+
     const appt2Id = rebook.data.appointment._id;
     assert.strictEqual(
       (await req(`/appointments/${appt2Id}/status`, { method: 'PATCH', token: p2Token, body: { status: 'checked-in' } })).status,
@@ -300,6 +306,7 @@ async function run() {
       });
       assert.strictEqual(sRes.status, 200);
       assert.strictEqual(sRes.data.appointment.status, st);
+      assert.strictEqual(sRes.data.appointment.patientId.name, 'Test Patient 2');
     }
     assert.strictEqual(
       (await req(`/appointments/${appt2Id}/status`, { method: 'PATCH', token: docToken, body: { status: 'in-consultation' } })).status,

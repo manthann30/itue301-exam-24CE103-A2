@@ -12,6 +12,7 @@ router.post('/auth/login', authController.login);
 router.get('/doctors', doctorController.listDoctors);
 router.patch('/doctors/:id', auth, authorize('doctor'), doctorController.updateDoctor);
 router.post('/appointments', auth, authorize('patient'), validateAppointment, appointmentController.book);
+router.get('/appointments', auth, authorize('doctor'), appointmentController.listAll);
 router.get('/appointments/my', auth, authorize('patient'), appointmentController.myAppointments);
 router.patch('/appointments/:id/cancel', auth, authorize('patient'), appointmentController.cancel);
 router.patch('/appointments/:id/status', auth, authorize('doctor'), appointmentController.updateStatus);

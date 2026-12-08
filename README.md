@@ -58,6 +58,7 @@ npm run build
 | GET | `/api/v1/doctors` | Public | List doctors with fees (`node-cache` 60s TTL, `X-Cache` header) |
 | PATCH | `/api/v1/doctors/:id` | Doctor | Toggle `isAvailable` and invalidate `doctors:all` cache |
 | POST | `/api/v1/appointments` | Patient | Book appointment, compute fee, emit `appointment-booked` |
+| GET | `/api/v1/appointments` | Doctor | List all appointments with populated patient & doctor names |
 | GET | `/api/v1/appointments/my` | Patient | List logged-in patient's appointments (newest first, populated doctor) |
 | PATCH | `/api/v1/appointments/:id/cancel` | Owner only | Cancel `booked` appointment (`403` if not owner) |
 | PATCH | `/api/v1/appointments/:id/status` | Doctor | Advance status: `booked → checked-in → in-consultation → completed` |
@@ -70,7 +71,7 @@ All protected endpoints require `Authorization: Bearer <token>`.
 | Build Variant | Main JS Bundle | Gzip Size | Lazy Chunk (`DoctorPanel`) |
 | --- | --- | --- | --- |
 | Before lazy loading | `dist/assets/index-wTVOHUTZ.js` — `252.51 kB` | `79.40 kB` | None (`0 kB`) |
-| After lazy loading (`React.lazy` + `Suspense`) | `dist/assets/index-Su0cPgfE.js` — `251.64 kB` | `79.66 kB` | `dist/assets/DoctorPanel-BrmuDe4C.js` — `2.78 kB` (`1.09 kB` gzip) |
+| After lazy loading (`React.lazy` + `Suspense`) | `dist/assets/index-Dc2t50to.js` — `251.64 kB` | `79.67 kB` | `dist/assets/DoctorPanel-BTFLyg3E.js` — `3.32 kB` (`1.19 kB` gzip) |
 
 ## Task 3: Richardson Maturity Model
 MediSlot reaches **Level 2** of the Richardson Maturity Model because it exposes distinct resource-oriented URIs (`/api/v1/doctors`, `/api/v1/appointments/:id/cancel`) using proper HTTP verbs (`GET`, `POST`, `PATCH`) and semantic status codes (`200`, `201`, `400`, `401`, `403`, `404`, `409`, `500`). It does not reach Level 3 because responses return plain JSON without HATEOAS hypermedia links/controls for state transitions.
